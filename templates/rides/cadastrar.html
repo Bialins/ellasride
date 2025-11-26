@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Oferecer Carona</title>
+    <style>
+        body {
+            margin: 0;
+            background: linear-gradient(to bottom, #ffb6d9, #ffb6d9);
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        .box {
+            background: white;
+            width: 380px;
+            margin: 40px auto;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        input, textarea, select {
+            width: 90%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        button {
+            width: 95%;
+            padding: 13px;
+            background: #b00084;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #860061;
+        }
+    </style>
+</head>
+
+<body>
+    <h2 style="color:#b00084; margin-top:25px;">Oferecer Carona</h2>
+
+    <div class="box">
+        <form method="POST">
+            {% csrf_token %}
+
+            <input type="text" name="origem" placeholder="Origem" required>
+            <input type="text" name="destino" placeholder="Destino" required>
+            <input type="date" name="data_viagem" required>
+            <input type="time" name="horario_saida" required>
+
+            <input type="number" name="vagas" placeholder="Nº de vagas" required>
+            <input type="number" name="valor" placeholder="Valor por passageira" required>
+            
+            <select name="pagamento" required>
+                <option value="">Forma de pagamento</option>
+                <option>Pix</option>
+            </select>
+
+            <textarea name="obs" placeholder="Observações (opcional)"></textarea>
+
+            <button type="submit">Cadastrar Carona</button>
+        </form>
+    </div>
+
+</body>
+</html>

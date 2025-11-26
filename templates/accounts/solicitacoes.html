@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Minhas Solicitações</title>
+
+    <style>
+        body {
+            background: linear-gradient(to bottom, #ffc0dd, #ff7dc8);
+            text-align: center;
+            font-family: Arial;
+            margin: 0;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px auto;
+            width: 360px;
+        }
+
+        a.btn {
+            display: inline-block;
+            margin-top: 20px;
+            background: #b00084;
+            padding: 12px 22px;
+            color: white;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2 style="color:#b00084; margin-top:40px;">Minhas Solicitações</h2>
+
+    {% for s in solicitacoes %}
+        <div class="card">
+            <p><b>Carona:</b> {{ s.carona.origem }} → {{ s.carona.destino }}</p>
+            <p><b>Data:</b> {{ s.carona.data_viagem }}</p>
+        </div>
+    {% empty %}
+        <p>Você ainda não solicitou nenhuma vaga.</p>
+    {% endfor %}
+
+    <a class="btn" href="/accounts/dashboard/">Voltar</a>
+
+</body>
+</html>

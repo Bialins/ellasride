@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Meu Perfil</title>
+    <style>
+        body {
+            margin: 0;
+            background: linear-gradient(to bottom, #ffb6d9, #ffb6d9);
+            text-align: center;
+            font-family: Arial;
+        }
+
+        .card {
+            margin: 50px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            width: 400px;
+        }
+
+        a {
+            display: block;
+            margin: 20px auto;
+            background: #b00084;
+            color: white;
+            padding: 12px;
+            width: 300px;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h2>Meu Perfil</h2>
+        <p><b>Nome:</b> {{ usuaria.nome_completo }}</p>
+        <p><b>E-mail:</b> {{ usuaria.email }}</p>
+        <p><b>Telefone:</b> {{ usuaria.telefone }}</p>
+        <p><b>CPF:</b> {{ usuaria.cpf }}</p>
+
+        <a href="/accounts/dashboard/">Voltar</a>
+    </div>
+
+</body>
+</html>

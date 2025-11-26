@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Minhas Caronas</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: linear-gradient(to bottom, #ffc0dd, #ff7dc8);
+            text-align: center;
+            font-family: Arial;
+        }
+
+        .card {
+            background: white;
+            padding: 18px;
+            border-radius: 12px;
+            margin: 15px auto;
+            width: 360px;
+        }
+
+        a.btn {
+            display: inline-block;
+            margin-top: 20px;
+            background: #b00084;
+            padding: 12px 20px;
+            color: white;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2 style="color:#b00084; margin-top:40px;">Minhas Caronas Oferecidas</h2>
+
+    {% for carona in caronas %}
+        <div class="card">
+            <b>{{ carona.origem }} → {{ carona.destino }}</b><br>
+            Dia: {{ carona.data_viagem }} — {{ carona.horario_saida }} <br>
+            Vagas: {{ carona.numero_vagas }}<br>
+            Valor: R$ {{ carona.valor_por_passageira }}
+        </div>
+    {% empty %}
+        <p>Você ainda não ofereceu caronas.</p>
+    {% endfor %}
+
+    <a class="btn" href="/accounts/dashboard/">Voltar</a>
+
+</body>
+</html>

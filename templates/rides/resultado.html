@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultados da Busca</title>
+    <style>
+        body {
+            margin: 0;
+            background: linear-gradient(to bottom, #ffb6d9, #ffb6d9);
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        h2 {
+            margin-top: 40px;
+            color: #b00084;
+        }
+
+        .card {
+            background: white;
+            width: 380px;
+            margin: 25px auto;
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid #b00084;
+            text-align: left;
+        }
+
+        .btn {
+            display: block;
+            margin: 15px auto;
+            background: #b00084;
+            width: 380px;
+            padding: 14px;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: #860061;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Resultados da Busca</h2>
+
+    {% if caronas %}
+        {% for carona in caronas %}
+            <div class="card">
+                <strong>{{ carona.motorista.nome_completo }}</strong><br>
+                {{ carona.origem }} → {{ carona.destino }} <br>
+                {{ carona.data_viagem }} — {{ carona.horario_saida }} <br><br>
+
+                N° de vagas: {{ carona.numero_vagas }} <br>
+                Valor por passageira: R$ {{ carona.valor_por_passageira }} <br>
+                Forma de pagamento: {{ carona.forma_pagamento }} <br>
+                Observações: {{ carona.observacoes }} <br>
+
+                <a class="btn" href="/rides/solicitar/{{ carona.id }}/">SOLICITAR VAGA</a>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>Nenhuma carona encontrada.</p>
+    {% endif %}
+
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Cadastro - Passo 1</title>
+
+<style>
+body {
+    background: linear-gradient(180deg, #ffb6d9, #ffb6d9);
+    font-family: Arial;
+}
+
+.container {
+    max-width: 410px;
+    margin: 0 auto;
+    background: white;
+    padding: 35px;
+    margin-top: 40px;
+    border-radius: 12px;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+label { font-weight: bold; display: block; margin-top: 15px; }
+
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #bbb;
+}
+
+button {
+    margin-top: 25px;
+    width: 100%;
+    padding: 14px;
+    background: #b00069;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <h2>Seus dados</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>CPF</label>
+        <input type="text" name="cpf" required>
+
+        <label>Nome completo</label>
+        <input type="text" name="nome_completo" required>
+
+        <label>Data de nascimento</label>
+        <input type="date" name="data_nascimento" required>
+
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Telefone</label>
+        <input type="text" name="telefone" required>
+
+        <label>Crie uma senha</label>
+        <input type="password" name="senha" required>
+
+        <button type="submit">Próximo ➜</button>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+
+    <style>
+        body {
+            background: linear-gradient(180deg, #ffb6d9, #ff7eb8);
+            font-family: Arial;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: white;
+            width: 450px;
+            padding: 40px;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: block;
+            background: #b00069;
+            color: white;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #8a0055;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h2>Bem-vinda, {{ request.session.usuaria_nome }}</h2>
+
+        <a href="/rides/buscar/" class="btn">Buscar carona</a>
+        <a href="/rides/cadastrar/" class="btn">Oferecer carona</a>
+        <a href="/accounts/perfil/" class="btn">Meu perfil</a>
+        <a href="/accounts/logout/" class="btn" style="background:#666">Sair</a>
+    </div>
+</body>
+</html>
+

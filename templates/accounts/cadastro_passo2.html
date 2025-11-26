@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Cadastro - Endereço</title>
+
+<style>
+body {
+    background: linear-gradient(180deg, #ffb6d9, #ff7eb8);
+    font-family: Arial;
+}
+
+.container {
+    width: 410px;
+    margin: 50px auto;
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+label { font-weight: bold; display: block; margin-top: 15px; }
+
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #bbb;
+}
+
+button {
+    margin-top: 25px;
+    width: 100%;
+    padding: 14px;
+    background: #b00069;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>Seu endereço</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>CEP</label>
+        <input type="text" id="cep" name="cep" required>
+
+        <label>Logradouro</label>
+        <input type="text" id="logradouro" name="logradouro" required>
+
+        <label>Número</label>
+        <input type="text" name="numero" required>
+
+        <label>Bairro</label>
+        <input type="text" id="bairro" name="bairro" required>
+
+        <label>Município</label>
+        <input type="text" id="municipio" name="municipio" required>
+
+        <label>Estado</label>
+        <input type="text" id="estado" name="estado" required>
+
+        <label>Complemento</label>
+        <input type="text" name="complemento">
+
+        <button type="submit">Finalizar cadastro ✔</button>
+    </form>
+</div>
+
+<script>
+
+document.getElementById("cep").addEventListener("blur", function() {
+    let cep = this.value.replace(/\D/g,'');
+
+    fetch(`https://viacep.com.br/ws/${cep}/json/`)
+    .then(r => r.json())
+    .then(data => {
+        if (!data.erro) {
+            document.getElementById("logradouro").value = data.logradouro;
+            document.getElementById("bairro").value = data.bairro;
+            document.getElementById("municipio").value = data.localidade;
+            document.getElementById("estado").value = data.uf;
+        }
+    });
+});
+</script>
+
+</body>
+</html>
+
